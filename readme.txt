@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -108,6 +108,10 @@ No. Version 1.2.0 copies the connection, warehouse and send log of the old plugi
 5. Log: the last sends to the ERP with their result, to diagnose problems at a glance.
 
 == Changelog ==
+
+= 1.4.1 =
+* Orders and stock changes the ERP rejects (for example, a total that does not add up) are no longer retried for hours: only sends the ERP did not answer, or that failed on its side, are retried.
+* Relative times on the plugin screens are always in Spanish, like the rest of the screens, whatever the site language.
 
 = 1.4.0 =
 * Orders carry the shipping address and the shipping method, so the ERP can dispatch them (or prepare a store pickup) and print the shipping label.
