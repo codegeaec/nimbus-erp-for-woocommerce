@@ -137,7 +137,7 @@ final class Nimbus_ERP_Newsletter {
 
 	public static function send($data, $attempt = 0) {
 		$result = self::post((array) $data);
-		if ($result['ok'] || $result['code'] !== 0 && $result['code'] < 500) {
+		if (!Nimbus_ERP_Client::is_retryable(array('ok' => $result['ok'], 'code' => $result['code']))) {
 			return; // Respondió (bien o con un rechazo que no cambia al reintentar).
 		}
 		if ($attempt < count(self::RETRY_MINUTES)) {

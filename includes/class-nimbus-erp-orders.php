@@ -80,7 +80,7 @@ final class Nimbus_ERP_Orders {
 			return;
 		}
 		Nimbus_ERP_Log::add('pedido', '#' . $order_id, false, $result['error']);
-		if ($attempt < count(self::RETRY_MINUTES)) {
+		if ($attempt < count(self::RETRY_MINUTES) && Nimbus_ERP_Client::is_retryable($result)) {
 			self::enqueue($order_id, $attempt + 1, self::RETRY_MINUTES[$attempt]);
 			return;
 		}

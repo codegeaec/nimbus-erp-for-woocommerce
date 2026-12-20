@@ -118,7 +118,7 @@ final class Nimbus_ERP_Stock {
 		}
 		$attempt = (int) $attempt;
 		Nimbus_ERP_Log::add('stock', $sku, false, $label . ': ' . $result['error']);
-		if ($attempt < count(self::RETRY_MINUTES)) {
+		if ($attempt < count(self::RETRY_MINUTES) && Nimbus_ERP_Client::is_retryable($result)) {
 			self::enqueue(array(
 				'product_id' => (int) $product_id,
 				'sku' => (string) $sku,

@@ -38,6 +38,14 @@ final class Nimbus_ERP_Client {
 	}
 
 	/**
+	 * Vale la pena reintentar: el ERP no respondió, tardó, pidió esperar (429) o falló (5xx). Un 4xx es un rechazo
+	 * (secreto, datos del pedido) que no cambia al repetir el mismo envío.
+	 */
+	public static function is_retryable(array $result) {
+		return !$result['ok'] && ($result['code'] === 0 || $result['code'] === 408 || $result['code'] === 429 || $result['code'] >= 500);
+	}
+
+	/**
 	 * «Probar conexión»: guarda lo que devuelve el ERP (empresa, bodegas) o el error con una explicación de qué
 	 * hacer, para mostrarlo en las pantallas sin volver a llamar al ERP.
 	 */
