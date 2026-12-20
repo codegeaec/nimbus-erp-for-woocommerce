@@ -108,6 +108,7 @@
 .cerp-empty .dashicons { font-size: 32px; width: 32px; height: 32px; color: #a7aaad; }
 
 .cerp-table td { vertical-align: middle; }
+.cerp-table td:first-child, .cerp-table td:nth-child(2) { white-space: nowrap; }
 .cerp-badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-right: 6px; }
 .cerp-badge--ok { background: #edfaef; color: #00701a; }
 .cerp-badge--error { background: #fcf0f1; color: #b32d2e; }

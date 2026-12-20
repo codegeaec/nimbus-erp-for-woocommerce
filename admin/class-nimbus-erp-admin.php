@@ -170,9 +170,33 @@ final class Nimbus_ERP_Admin {
 		printf('<button type="submit" class="%s cerp-btn-icon"><span class="dashicons dashicons-update" aria-hidden="true"></span>%s</button></form>', esc_attr($class), esc_html($label));
 	}
 
-	/** «hace 5 minutos» a partir de una fecha local de WordPress. */
+	/**
+	 * «hace 5 minutos» a partir de una fecha local de WordPress. En español fijo como el resto de las pantallas:
+	 * human_time_diff() sigue el idioma del sitio y en uno en inglés quedaba «hace 2 minutes».
+	 */
 	public static function ago($mysql_date) {
 		$ts = strtotime((string) $mysql_date);
-		return $ts ? sprintf('hace %s', human_time_diff($ts, current_time('timestamp'))) : '';
+		if (!$ts) {
+			return '';
+		}
+		$diff = max(0, current_time('timestamp') - $ts);
+		if ($diff < MINUTE_IN_SECONDS) {
+			return 'hace un momento';
+		}
+		$units = array(
+			array(YEAR_IN_SECONDS, 'año', 'años'),
+			array(MONTH_IN_SECONDS, 'mes', 'meses'),
+			array(WEEK_IN_SECONDS, 'semana', 'semanas'),
+			array(DAY_IN_SECONDS, 'día', 'días'),
+			array(HOUR_IN_SECONDS, 'hora', 'horas'),
+			array(MINUTE_IN_SECONDS, 'minuto', 'minutos'),
+		);
+		foreach ($units as $unit) {
+			if ($diff >= $unit[0]) {
+				$n = (int) floor($diff / $unit[0]);
+				return sprintf('hace %d %s', $n, $n === 1 ? $unit[1] : $unit[2]);
+			}
+		}
+		return '';
 	}
 }
