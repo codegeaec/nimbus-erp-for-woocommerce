@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,7 @@ Products, prices, photos, brands, categories and stock travel from the ERP to th
 * Taxes (VAT), coupons, fees and shipping are sent exactly as charged, so the ERP sale adds up to what the customer paid.
 * Choose which order statuses send the order (Processing, Completed, On hold). An order placed by bank transfer arrives as a draft and is confirmed when it is paid — never duplicated.
 * When an order is cancelled or refunded with restocked items, the ERP cancels the sale or records the return and puts the stock back. Repeating a notice never restocks twice.
+* Refunds carry the shipping you refunded and whether the payment gateway returned the money, so the ERP credit note and the customer balance match what happened in the store.
 * Re-send any order from its screen: *Order actions → Enviar al ERP*.
 
 = Stock you can trust =
@@ -59,7 +60,7 @@ This plugin connects to the **Nimbus ERP** instance configured by the store owne
 
 * **What is sent and when**
   * When an order reaches one of the selected statuses: order number, status, payment method, currency, billing name, email, phone and tax ID, line items (SKU, quantity, prices, discount, tax rate), coupons used, fees, shipping cost and total, the shipping method, the shipping address (name, company, address, city, state, postcode, country and phone; the billing address when the order has no shipping address), and the customer note.
-  * When an order already sent is cancelled, fails or is refunded: the same data, plus the refunded amount and the units restocked per item.
+  * When an order already sent is cancelled, fails or is refunded: the same data, plus the refunded amount, the refunded shipping, the units restocked per item and, for each refund, its ID, amount, date and whether the payment gateway returned the money.
   * When stock is changed by hand in WooCommerce (only if enabled): product SKU, how much the stock changed and a random ID for that change.
   * When a customer ticks the newsletter checkbox at checkout or submits the newsletter form (only if used): email, name, the consent text they accepted and their IP address.
   * When testing the connection: the store URL and the plugin version.
@@ -93,6 +94,10 @@ No. Stock reductions caused by orders are not sent: the ERP deducts them when it
 
 The ERP cancels the sale and puts its stock back. If it was already invoiced, the ERP records a return instead. For refunds, only the units you choose to restock go back. If the goods had already left the warehouse, the ERP asks someone to review it.
 
+= Does the ERP know that the money was returned? =
+
+When the payment gateway returns the money (card, PayPal…), the ERP records it in Accounts receivable by itself. When you refund by hand (bank transfer, cash) or cancel a paid order, the ERP shows the amount as pending to return until someone records it with its receipt.
+
 = What happens if the ERP is offline? =
 
 Orders, stock changes and newsletter signups wait in the queue and are retried automatically (see *Built to be reliable* above for the schedule). You can see every attempt in the *Registro* tab.
@@ -114,6 +119,11 @@ No. Version 1.2.0 copies the connection, warehouse and send log of the old plugi
 5. Log: the last sends to the ERP with their result, to diagnose problems at a glance.
 
 == Changelog ==
+
+= 1.6.0 =
+* The refunded shipping is sent to the ERP, so the return (and its credit note) includes it. Cancelling an invoiced order returns the full shipping.
+* Each refund tells the ERP whether the payment gateway returned the money. If it did, the ERP records it by itself; if not, the ERP keeps it as pending to return.
+* Requires an up-to-date Nimbus ERP: update the ERP before this plugin.
 
 = 1.5.0 =
 * Cancelled orders are now cancelled in the ERP too, and their stock goes back to the warehouse. If the sale was already invoiced, the ERP records a return instead.
