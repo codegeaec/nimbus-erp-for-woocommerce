@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -108,6 +108,11 @@ No. Version 1.2.0 copies the connection, warehouse and send log of the old plugi
 5. Log: the last sends to the ERP with their result, to diagnose problems at a glance.
 
 == Changelog ==
+
+= 1.4.2 =
+* Selected options on the settings screens are orange with a white center again (WordPress 7 painted the center blue).
+* Orders whose products the ERP does not recognize by SKU are now reported as a problem in the order notes and in the log, instead of as sent.
+* The buyer's ID number collected at checkout by Nimbus Facturación is sent to the ERP when both plugins are installed.
 
 = 1.4.1 =
 * Orders and stock changes the ERP rejects (for example, a total that does not add up) are no longer retried for hours: only sends the ERP did not answer, or that failed on its side, are retried.
