@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.4.2
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,8 +20,9 @@ Products, prices, photos, brands, categories and stock travel from the ERP to th
 = Orders that arrive as sales =
 
 * Every paid order is sent to the ERP as a sale. You choose how it arrives: **as a draft** to review, **as a confirmed sale** (stock is deducted) or **confirmed and invoiced**.
-* Taxes (VAT), coupons and shipping are sent exactly as charged, so the ERP sale adds up to what the customer paid.
+* Taxes (VAT), coupons, fees and shipping are sent exactly as charged, so the ERP sale adds up to what the customer paid.
 * Choose which order statuses send the order (Processing, Completed, On hold). An order placed by bank transfer arrives as a draft and is confirmed when it is paid — never duplicated.
+* When an order is cancelled or refunded with restocked items, the ERP cancels the sale or records the return and puts the stock back. Repeating a notice never restocks twice.
 * Re-send any order from its screen: *Order actions → Enviar al ERP*.
 
 = Stock you can trust =
@@ -57,7 +58,8 @@ The settings screens are in Spanish.
 This plugin connects to the **Nimbus ERP** instance configured by the store owner (WooCommerce → Nimbus ERP → Conexión). Nothing is sent until an ERP address and secret are saved.
 
 * **What is sent and when**
-  * When an order reaches one of the selected statuses: order number, status, payment method, currency, billing name, email, phone and tax ID, line items (SKU, quantity, prices, discount, tax rate), coupons used, shipping cost and total, the shipping method, the shipping address (name, company, address, city, state, postcode, country and phone; the billing address when the order has no shipping address), and the customer note.
+  * When an order reaches one of the selected statuses: order number, status, payment method, currency, billing name, email, phone and tax ID, line items (SKU, quantity, prices, discount, tax rate), coupons used, fees, shipping cost and total, the shipping method, the shipping address (name, company, address, city, state, postcode, country and phone; the billing address when the order has no shipping address), and the customer note.
+  * When an order already sent is cancelled, fails or is refunded: the same data, plus the refunded amount and the units restocked per item.
   * When stock is changed by hand in WooCommerce (only if enabled): product SKU, how much the stock changed and a random ID for that change.
   * When a customer ticks the newsletter checkbox at checkout or submits the newsletter form (only if used): email, name, the consent text they accepted and their IP address.
   * When testing the connection: the store URL and the plugin version.
@@ -87,6 +89,10 @@ No. The ERP identifies each order by its WooCommerce ID, so re-sending it is saf
 
 No. Stock reductions caused by orders are not sent: the ERP deducts them when it receives the order. Changes made by the ERP itself are not sent back either.
 
+= What happens when I cancel or refund an order? =
+
+The ERP cancels the sale and puts its stock back. If it was already invoiced, the ERP records a return instead. For refunds, only the units you choose to restock go back. If the goods had already left the warehouse, the ERP asks someone to review it.
+
 = What happens if the ERP is offline? =
 
 Orders, stock changes and newsletter signups wait in the queue and are retried automatically (see *Built to be reliable* above for the schedule). You can see every attempt in the *Registro* tab.
@@ -108,6 +114,12 @@ No. Version 1.2.0 copies the connection, warehouse and send log of the old plugi
 5. Log: the last sends to the ERP with their result, to diagnose problems at a glance.
 
 == Changelog ==
+
+= 1.5.0 =
+* Cancelled orders are now cancelled in the ERP too, and their stock goes back to the warehouse. If the sale was already invoiced, the ERP records a return instead.
+* Refunds that restock items are recorded as returns in the ERP, for the restocked units only. They are no longer also sent as a manual stock change.
+* Order fees (cash on delivery, card surcharge) and order-wide discounts are sent to the ERP, so the sale adds up to what the customer paid.
+* Requires an up-to-date Nimbus ERP: update the ERP before this plugin.
 
 = 1.4.2 =
 * Selected options on the settings screens are orange with a white center again (WordPress 7 painted the center blue).
