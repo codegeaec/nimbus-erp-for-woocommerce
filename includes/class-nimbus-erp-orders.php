@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
  * el pedido había llegado sin pagar y ya se pagó, el ERP confirma (o factura) la venta que estaba en borrador.
  *
  * Un pedido ya enviado que se cancela, falla o se reembolsa se vuelve a mandar con su estado completo (incluidas las
- * unidades repuestas): el ERP anula la venta o registra la devolución de lo que falte, y así repone su stock.
+ * unidades repuestas, el envío reembolsado y quién devolvió el dinero): el ERP anula la venta o registra la devolución de lo que falte, y así repone su stock.
  */
 final class Nimbus_ERP_Orders {
 	const ACTION = 'nimbus_erp_send_order';
@@ -164,6 +164,39 @@ final class Nimbus_ERP_Orders {
 		return $restocked;
 	}
 
+	/** Envío reembolsado hasta ahora, sin impuestos. */
+	private static function refunded_shipping(WC_Order $order) {
+		$total = 0.0;
+		foreach ($order->get_refunds() as $refund) {
+			foreach ($refund->get_items('shipping') as $item) {
+				/** @var WC_Order_Item_Shipping $item */
+				$total += abs((float) $item->get_total());
+			}
+		}
+		return round($total, 4);
+	}
+
+	/**
+	 * Reembolsos del pedido, del más viejo al más nuevo. `gateway`: el dinero lo devolvió la pasarela (botón
+	 * «Reembolsar con…»); si no, es un reembolso manual y la tienda tiene que devolverlo por su cuenta.
+	 */
+	private static function refunds(WC_Order $order) {
+		$refunds = array();
+		foreach ($order->get_refunds() as $refund) {
+			$date = $refund->get_date_created();
+			$refunds[] = array(
+				'id' => (int) $refund->get_id(),
+				'amount' => round((float) $refund->get_amount(), 2),
+				'date' => $date ? $date->format('c') : null,
+				'gateway' => (bool) $refund->get_refunded_payment(),
+			);
+		}
+		usort($refunds, function ($a, $b) {
+			return $a['id'] <=> $b['id'];
+		});
+		return $refunds;
+	}
+
 	/** Cargos del pedido fuera de sus productos, sin impuestos: recargos y, en negativo, descuentos. */
 	private static function fees(WC_Order $order) {
 		$fees = array();
@@ -279,6 +312,8 @@ final class Nimbus_ERP_Orders {
 			'fees' => self::fees($order),
 			'total' => (float) $order->get_total(),
 			'refunded_total' => (float) $order->get_total_refunded(),
+			'refunded_shipping' => self::refunded_shipping($order),
+			'refunds' => self::refunds($order),
 			'notes' => $order->get_customer_note(),
 			'coupons' => self::coupons($order),
 			'shipping_address' => self::shipping_address($order),

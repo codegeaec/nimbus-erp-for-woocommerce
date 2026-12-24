@@ -46,7 +46,9 @@ Todas las llamadas son `POST {ERP}/api/plugins/wordpress/webhook/<endpoint>` con
 - `orders` → ver `Nimbus_ERP_Orders::payload()` (montos sin impuestos + tasa cobrada por línea, total del pedido,
   `order_mode`, `warehouse_id`, `coupons: [{ code, discount }]` para que Fidelidad cuente los usos,
   `shipping_address` y `shipping_method: { id, title }` para despachar el pedido o preparar el retiro en tienda,
-  `fees: [{ name, total, tax }]`, `refunded_total` y `items[].restocked`: unidades repuestas en total por reembolsos).
+  `fees: [{ name, total, tax }]`, `refunded_total`, `refunded_shipping` (sin impuestos), `items[].restocked`: unidades
+  repuestas en total por reembolsos, y `refunds: [{ id, amount, date, gateway }]`, donde `gateway` dice si el dinero
+  lo devolvió la pasarela: el ERP lo registra en Cobros; si no, queda «por devolver»).
   Siempre va el estado completo del pedido, y el ERP aplica solo lo que falte → `{ ok, orderId, action, message }`,
   con `action`: `cancelled`, `returned`, `none`, `review` (lo resuelve una persona) o `ignored` (no tenía venta).
 - `stock` → `{ items: [{ sku, delta, change_id }], warehouse_id }` → `{ ok, updated, replayed[], skipped[] }`. `delta`
