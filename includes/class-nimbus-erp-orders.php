@@ -75,8 +75,15 @@ final class Nimbus_ERP_Orders {
 			$order->update_meta_data(self::SENT_META, current_time('mysql'));
 			$order->update_meta_data(self::SENT_STATUS_META, $order->get_status());
 			$order->save();
-			$order->add_order_note($erp_order ? sprintf('Pedido enviado al ERP (orden #%d).', $erp_order) : 'Pedido enviado al ERP.');
-			Nimbus_ERP_Log::add('pedido', '#' . $order_id, true, $erp_order ? 'Orden #' . $erp_order : '');
+			if ($erp_order) {
+				$order->add_order_note(sprintf('Pedido enviado al ERP (orden #%d).', $erp_order));
+				Nimbus_ERP_Log::add('pedido', '#' . $order_id, true, 'Orden #' . $erp_order);
+				return;
+			}
+			// El ERP respondió bien, pero sin orden: no reconoció ningún SKU del pedido.
+			$problem = 'El ERP recibió el pedido pero no creó la venta: ninguno de sus productos tiene un SKU que exista en el ERP. Corrige los SKU y usa la acción «Enviar al ERP» del pedido.';
+			$order->add_order_note($problem);
+			Nimbus_ERP_Log::add('pedido', '#' . $order_id, false, $problem);
 			return;
 		}
 		Nimbus_ERP_Log::add('pedido', '#' . $order_id, false, $result['error']);
@@ -161,6 +168,10 @@ final class Nimbus_ERP_Orders {
 
 		$name = trim($order->get_billing_first_name() . ' ' . $order->get_billing_last_name());
 		$ruc = (string) $order->get_meta('_billing_cedula_ruc');
+		if ($ruc === '') {
+			// La que pide en el checkout el plugin «Nimbus Facturación», si está en la misma tienda.
+			$ruc = (string) $order->get_meta('_nimbus_fac_identificacion');
+		}
 		/** Para tiendas que guardan la cédula/RUC en otro campo del checkout. */
 		$ruc = (string) apply_filters('nimbus_erp_client_ruc', $ruc, $order);
 

@@ -15,7 +15,7 @@ final class Nimbus_ERP_Log {
 			'type' => (string) $type,
 			'ref' => (string) $ref,
 			'ok' => (bool) $ok,
-			'message' => substr((string) $message, 0, 300),
+			'message' => mb_substr((string) $message, 0, 300),
 		));
 		update_option(self::OPTION, array_slice($entries, 0, self::MAX), false);
 	}
