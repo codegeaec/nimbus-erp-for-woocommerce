@@ -6,8 +6,8 @@ if (!defined('ABSPATH')) {
 /**
  * Stock de la tienda → ERP, solo para cambios hechos a mano en WooCommerce (editar el producto, importar un
  * CSV…). No se envían:
- * - los descuentos/devoluciones de stock por pedidos: el ERP ya los descuenta al recibir el pedido (si no, se
- *   descontaría dos veces);
+ * - los descuentos/devoluciones de stock por pedidos (también al cancelarlos o reembolsarlos): el ERP mueve su stock
+ *   al recibir el pedido (si no, se movería dos veces);
  * - los cambios que hace el propio ERP por la API REST (header X-Nimbus-Erp): volverían al ERP sin cambios.
  *
  * Se manda la diferencia (de 5 a 8 es +3), no el valor: el ERP la suma a su propio stock, así una venta que hizo el
@@ -29,6 +29,8 @@ final class Nimbus_ERP_Stock {
 	public static function init() {
 		add_filter('woocommerce_can_reduce_order_stock', array(__CLASS__, 'order_change_start'), 999);
 		add_filter('woocommerce_can_restore_order_stock', array(__CLASS__, 'order_change_start'), 999);
+		add_filter('woocommerce_can_restock_refunded_items', array(__CLASS__, 'order_change_start'), 999);
+		add_action('woocommerce_refund_created', array(__CLASS__, 'order_change_end'), 1);
 		add_action('woocommerce_reduce_order_stock', array(__CLASS__, 'order_change_end'));
 		add_action('woocommerce_restore_order_stock', array(__CLASS__, 'order_change_end'));
 
