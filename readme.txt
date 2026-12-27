@@ -2,10 +2,10 @@
 Contributors: dpintoec
 Tags: woocommerce, erp, inventory, orders, invoicing
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.6.0
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,6 +119,10 @@ No. Version 1.2.0 copies the connection, warehouse and send log of the old plugi
 5. Log: the last sends to the ERP with their result, to diagnose problems at a glance.
 
 == Changelog ==
+
+= 1.7.0 =
+* New design for every screen of the plugin, the same as in Nimbus Facturación, also on phones.
+* Tested with WordPress 7.2.
 
 = 1.6.0 =
 * The refunded shipping is sent to the ERP, so the return (and its credit note) includes it. Cancelling an invoiced order returns the full shipping.
