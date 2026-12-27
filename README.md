@@ -1,8 +1,8 @@
 <p align="center"><img src=".wordpress-org/banner-1544x500.png" alt="Nimbus ERP for WooCommerce" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/codegeaec/nimbus-erp-for-woocommerce/releases/latest/download/nimbus-erp-for-woocommerce.zip"><img alt="Descargar" src="https://img.shields.io/github/v/release/codegeaec/nimbus-erp-for-woocommerce?label=descargar&color=ea580c"></a>
-  <img alt="WordPress 6.4+" src="https://img.shields.io/badge/WordPress-6.4%2B-0f172a">
+  <a href="https://github.com/codegeaec/nimbus-erp-for-woocommerce/releases/latest/download/nimbus-erp-for-woocommerce.zip"><img alt="Descargar" src="https://img.shields.io/github/v/release/codegeaec/nimbus-erp-for-woocommerce?label=descargar&color=d73b00"></a>
+  <img alt="WordPress 6.4+" src="https://img.shields.io/badge/WordPress-6.4%2B-0c0a09">
   <img alt="WooCommerce 8.0+" src="https://img.shields.io/badge/WooCommerce-8.0%2B-7f54b3">
   <img alt="PHP 7.4+" src="https://img.shields.io/badge/PHP-7.4%2B-777bb4">
   <img alt="Licencia GPL v2+" src="https://img.shields.io/badge/licencia-GPL%20v2%2B-334155">
