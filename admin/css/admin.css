@@ -1,138 +1,23 @@
-/* Nimbus ERP — pantallas de WooCommerce → Nimbus ERP, con el naranja y el azul noche de la marca Nimbus. */
-.cerp {
-	--cerp-border: #dcdcde;
-	--cerp-muted: #646970;
-	--cerp-radius: 8px;
-	--cerp-accent: #ea580c;
-	--cerp-accent-hover: #c2410c;
-	--cerp-accent-soft: #fff4ed;
-	--cerp-ink: #0f172a;
-	max-width: 1180px;
-}
+/* Nimbus ERP: la ayuda de cada pestaña y los datos de conexión plegados. La base común está en nimbus.css. */
 
-.cerp-header {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 16px;
-	flex-wrap: wrap;
-	margin: 16px 0 12px;
-}
-.cerp-brand { display: flex; align-items: center; gap: 12px; }
-.cerp-brand h1 { margin: 0; padding: 0; font-size: 22px; line-height: 1.3; }
-.cerp-brand p { margin: 2px 0 0; color: var(--cerp-muted); }
-/* Logo de Nimbus: la «N» naranja sobre azul noche, como el ícono de la app. */
-.cerp-logo { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 1px 2px rgba(15, 23, 42, .15); }
-.cerp-brand h1 { color: var(--cerp-ink); font-weight: 600; letter-spacing: -0.01em; }
-.cerp-brand p a { color: inherit; text-decoration: none; }
-.cerp-brand p a:hover { color: var(--cerp-accent); text-decoration: underline; }
+.cerp-brand p a { color: inherit; text-underline-offset: 3px; }
+.cerp-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: var(--cerp-radius); background: #ffe9db; color: var(--cerp-accent-hover); font-size: 12px; font-style: normal; font-weight: 500; }
+.cerp-footnote { margin: 12px 0 0; font-size: 13px; }
+.cerp code { padding: 3px 7px; border-radius: var(--cerp-radius); background: #f5f5f4; color: var(--cerp-ink); font-size: 13px; }
 
-.cerp-pill {
-	display: inline-flex; align-items: center; gap: 6px;
-	padding: 5px 12px; border-radius: 999px; font-weight: 600; font-size: 13px;
-	border: 1px solid transparent;
-}
-.cerp-pill .dashicons { font-size: 16px; width: 16px; height: 16px; line-height: 1; }
-.cerp-pill--ok { background: #edfaef; color: #00701a; border-color: #b8e6bf; }
-.cerp-pill--error { background: #fcf0f1; color: #b32d2e; border-color: #f0b8b9; }
-.cerp-pill--off { background: #f6f7f7; color: var(--cerp-muted); border-color: var(--cerp-border); }
+/* Ayuda de la pestaña, al pie. */
+.cerp-help { margin-top: 20px; padding: 0; overflow: hidden; }
+.cerp .cerp-help h2 { margin: 0; padding: 18px 24px; font-size: 15px; }
+.cerp-help ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; margin: 0; border-top: 1px solid var(--cerp-line); }
+.cerp-help li { margin: 0; padding: 16px 24px; box-shadow: 0 0 0 1px var(--cerp-line); color: var(--cerp-muted); }
+.cerp-help li::before { content: ""; display: block; width: 8px; height: 8px; margin-bottom: 10px; background: var(--cerp-accent); }
 
-.cerp-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--cerp-border); margin: 8px 0 20px; flex-wrap: wrap; }
-.cerp-tab {
-	display: inline-flex; align-items: center; gap: 6px;
-	padding: 10px 14px; margin-bottom: -1px; text-decoration: none; color: var(--cerp-muted);
-	border-bottom: 2px solid transparent; font-weight: 500;
-}
-.cerp-tab:hover { color: #1d2327; }
-.cerp-tab:focus { box-shadow: none; outline: 2px solid var(--cerp-accent); outline-offset: -2px; }
-.cerp-tab.is-active { color: #1d2327; border-bottom-color: var(--cerp-accent); }
-.cerp-tab .dashicons { font-size: 17px; width: 17px; height: 17px; line-height: 1; }
-
-.cerp-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; align-items: start; }
-@media (max-width: 960px) { .cerp-layout { grid-template-columns: 1fr; } }
-
-.cerp-card {
-	background: #fff; border: 1px solid var(--cerp-border); border-radius: var(--cerp-radius);
-	padding: 18px 20px; margin-bottom: 16px;
-}
-.cerp-card h2 { margin: 0 0 12px; font-size: 15px; }
-.cerp-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-.cerp-card-head h2 { margin: 0; }
-.cerp-card-head form { margin: 0; }
-.cerp-muted { color: var(--cerp-muted); margin: 0 0 12px; }
-
-.cerp-notice.notice { margin: 0 0 16px; border-radius: 4px; }
-.cerp-card .cerp-notice.notice { margin-bottom: 12px; }
-
-.cerp-field { margin-bottom: 16px; }
-.cerp-field label { display: block; font-weight: 600; margin-bottom: 6px; }
-.cerp-field input.regular-text { width: 100%; max-width: 480px; }
-.cerp-field .description { margin-top: 4px; }
-.cerp-actions { margin: 4px 0 0; display: flex; gap: 8px; flex-wrap: wrap; }
-.cerp-actions .button-primary { min-height: 34px; padding: 0 16px; }
-/* Botones con ícono: ícono y texto centrados en la misma línea (el .button de WP no lo hace). */
-.cerp .cerp-btn-icon { display: inline-flex; align-items: center; gap: 6px; }
-.cerp .cerp-btn-icon .dashicons { font-size: 16px; width: 16px; height: 16px; line-height: 1; margin: 0; }
-
-.cerp-options { display: grid; gap: 8px; }
-.cerp-option, .cerp-check {
-	display: flex; align-items: flex-start; gap: 10px;
-	padding: 12px 14px; border: 1px solid var(--cerp-border); border-radius: var(--cerp-radius);
-	cursor: pointer; transition: border-color .15s, background-color .15s;
-}
-.cerp-option:hover, .cerp-check:hover { border-color: #a7aaad; }
-.cerp-option:has(input:checked), .cerp-check:has(input:checked) { border-color: var(--cerp-accent); background: var(--cerp-accent-soft); }
-.cerp-option input, .cerp-check input { margin-top: 2px; }
-.cerp-option strong, .cerp-check strong { display: block; }
-.cerp-option small, .cerp-check small { display: block; color: var(--cerp-muted); margin-top: 2px; font-size: 12.5px; }
-.cerp-checks { display: grid; gap: 8px; }
-
-.cerp-tag {
-	display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
-	background: var(--cerp-accent-soft); color: var(--cerp-accent); font-style: normal; font-size: 11px; font-weight: 600;
-}
-
-.cerp-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 0; }
-.cerp-facts div { background: #f6f7f7; border-radius: 6px; padding: 10px 12px; }
-.cerp-facts dt { color: var(--cerp-muted); font-size: 12px; }
-.cerp-facts dd { margin: 2px 0 0; font-weight: 600; }
-
-.cerp-footnote { margin: 12px 0 0; font-size: 12.5px; }
-
-.cerp-help h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 14px; }
-.cerp-help h3 .dashicons { line-height: 1; }
-.cerp-help ul { margin: 0; padding-left: 18px; list-style: disc; color: #3c434a; }
-.cerp-help li { margin-bottom: 6px; }
-
-.cerp-empty { text-align: center; padding: 24px 12px; color: var(--cerp-muted); }
-.cerp-empty .dashicons { font-size: 32px; width: 32px; height: 32px; color: #a7aaad; }
-
-.cerp-table td { vertical-align: middle; }
-.cerp-table td:first-child, .cerp-table td:nth-child(2) { white-space: nowrap; }
-.cerp-badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-right: 6px; }
-.cerp-badge--ok { background: #edfaef; color: #00701a; }
-.cerp-badge--error { background: #fcf0f1; color: #b32d2e; }
-.cerp-link-danger.button-link { color: #b32d2e; }
-
-/* «Cambiar datos de conexión»: plegable con el mismo aspecto de tarjeta. */
-.cerp-details summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+/* «Cambiar datos de conexión»: plegable. */
+.cerp-details summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; }
 .cerp-details summary::-webkit-details-marker { display: none; }
-.cerp-details summary::before { content: "\f345"; font-family: dashicons; font-size: 16px; line-height: 1; color: var(--cerp-muted); transition: transform .15s; }
+.cerp-details summary::before { content: "\f345"; font-family: dashicons; font-size: 16px; line-height: 1; color: var(--cerp-accent); transition: transform .15s; }
+.cerp-details summary:focus-visible { outline: 2px solid var(--cerp-accent); outline-offset: 4px; }
 .cerp-details[open] summary::before { transform: rotate(90deg); }
 .cerp-details summary h2 { margin: 0; }
-.cerp-details[open] summary { margin-bottom: 14px; }
-
-/* Controles de WordPress con el acento de Nimbus (solo dentro de estas pantallas). */
-.cerp .button-primary { background: var(--cerp-accent); border-color: var(--cerp-accent); color: #fff; }
-.cerp .button-primary:hover, .cerp .button-primary:focus { background: var(--cerp-accent-hover); border-color: var(--cerp-accent-hover); color: #fff; }
-.cerp .button-primary:focus { box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--cerp-accent); }
-.cerp .button:not(.button-primary):not(.button-link) { color: var(--cerp-accent); border-color: var(--cerp-accent); }
-.cerp .button:not(.button-primary):not(.button-link):hover { color: var(--cerp-accent-hover); border-color: var(--cerp-accent-hover); background: var(--cerp-accent-soft); }
-.cerp .cerp-card a:not(.button) { color: var(--cerp-accent); }
-/* Fondo y centro siempre juntos: desde WordPress 7 el fondo de una opción marcada es el azul del escritorio. */
-.cerp input[type="radio"]:checked, .cerp input[type="checkbox"]:checked { background: var(--cerp-accent); border-color: var(--cerp-accent); }
-.cerp input[type="radio"]:checked::before { background-color: #fff; }
-.cerp input[type="checkbox"]:checked::before {
-	content: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2020%27%3E%3Cpath%20d%3D%27M14.83%204.89l1.34.94-5.81%208.38H9.02L5.78%209.67l1.34-1.25%202.57%202.4z%27%20fill%3D%27%23ffffff%27%2F%3E%3C%2Fsvg%3E");
-}
-.cerp input:focus, .cerp select:focus, .cerp textarea:focus { border-color: var(--cerp-accent); box-shadow: 0 0 0 1px var(--cerp-accent); }
+.cerp-details[open] summary { margin-bottom: 20px; }
+.cerp-refresh { margin-top: 14px; }

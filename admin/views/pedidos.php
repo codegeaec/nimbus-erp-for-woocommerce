@@ -13,6 +13,7 @@ $info = Nimbus_ERP_Settings::erp_info();
 	</div>
 <?php endif; ?>
 
+<div class="cerp-settings">
 <?php Nimbus_ERP_Admin::form_open('pedidos'); ?>
 <section class="cerp-card">
 	<h2>Qué hacer con un pedido pagado</h2>
@@ -39,5 +40,6 @@ $info = Nimbus_ERP_Settings::erp_info();
 		<?php endforeach; ?>
 	</div>
 </section>
-<p class="cerp-actions"><button type="submit" class="button button-primary">Guardar</button></p>
+<p class="cerp-save"><button type="submit" class="button button-primary">Guardar</button></p>
 </form>
+</div>

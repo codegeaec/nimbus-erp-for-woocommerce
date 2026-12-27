@@ -24,10 +24,12 @@ $known = Nimbus_ERP_Settings::is_connected() && array_key_exists('newsletter', $
 	</div>
 <?php endif; ?>
 
+<div class="cerp-settings">
 <?php Nimbus_ERP_Admin::form_open('newsletter'); ?>
 <section class="cerp-card">
 	<h2>Casilla en el checkout</h2>
-	<label class="cerp-check">
+	<div>
+	<label class="cerp-check cerp-field">
 		<input type="checkbox" name="newsletter_checkout" value="1" <?php checked($s['newsletter_checkout'], 'yes'); ?>>
 		<span><strong>Ofrecer suscribirse al newsletter al comprar</strong>
 			<small>Aparece sin marcar sobre el botón de pagar (checkout clásico y de bloques). Si el cliente la marca, el ERP le manda un correo para confirmar la suscripción.</small></span>
@@ -37,13 +39,17 @@ $known = Nimbus_ERP_Settings::is_connected() && array_key_exists('newsletter', $
 		<input id="cerp-nl-label" type="text" class="regular-text" name="newsletter_label" value="<?php echo esc_attr($s['newsletter_label']); ?>" placeholder="<?php echo esc_attr(Nimbus_ERP_Newsletter::DEFAULT_LABEL); ?>">
 		<p class="description">Es lo que acepta el cliente: queda guardado en el ERP como su consentimiento. Se usa también en el formulario del shortcode.</p>
 	</div>
+	</div>
 </section>
 
 <section class="cerp-card">
 	<h2>Formulario de suscripción</h2>
 	<p class="cerp-muted">Pega este shortcode en una página, una entrada o un widget para mostrar un formulario con correo, nombre y la casilla de aceptación:</p>
+	<div>
 	<p><code>[nimbus_erp_newsletter]</code></p>
 	<p class="cerp-muted">Opciones: <code>button="Quiero novedades"</code> cambia el texto del botón y <code>name="no"</code> oculta el campo del nombre.</p>
+	</div>
 </section>
-<p class="cerp-actions"><button type="submit" class="button button-primary">Guardar</button></p>
+<p class="cerp-save"><button type="submit" class="button button-primary">Guardar</button></p>
 </form>
+</div>

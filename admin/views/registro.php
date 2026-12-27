@@ -19,11 +19,11 @@ $entries = Nimbus_ERP_Log::all();
 	</div>
 	<?php if (!$entries) : ?>
 		<div class="cerp-empty">
-			<span class="dashicons dashicons-clipboard" aria-hidden="true"></span>
+			<img src="<?php echo esc_url(plugins_url('admin/images/bloques.svg', NIMBUS_ERP_FILE)); ?>" alt="">
 			<p>Todavía no hay envíos. Aquí verás cada pedido, cambio de stock y suscripción al newsletter que se manda al ERP.</p>
 		</div>
 	<?php else : ?>
-		<table class="widefat striped cerp-table">
+		<div class="cerp-scroll cerp-scroll--page"><table class="widefat striped cerp-table cerp-latest">
 			<thead><tr><th>Cuándo</th><th>Qué</th><th>Referencia</th><th>Resultado</th></tr></thead>
 			<tbody>
 			<?php foreach ($entries as $e) : ?>
@@ -38,6 +38,6 @@ $entries = Nimbus_ERP_Log::all();
 				</tr>
 			<?php endforeach; ?>
 			</tbody>
-		</table>
+		</table></div>
 	<?php endif; ?>
 </section>

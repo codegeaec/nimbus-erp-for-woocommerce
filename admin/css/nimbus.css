@@ -1,0 +1,180 @@
+/*
+ * Estilo de Nimbus para WordPress: letra Geist, marcos de línea fina, esquinas de 4 px, naranja y los bloques del logo.
+ * Es la misma hoja en los plugins Nimbus Facturación y Nimbus ERP: solo cambia el prefijo de las clases. Si se
+ * cambia en uno, se copia al otro. Lo propio de cada plugin va en admin.css.
+ */
+@font-face { font-family: "Nimbus Geist"; src: url("../fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+.cerp {
+	--cerp-line: #e7e5e4;
+	--cerp-field: #8a837d;
+	--cerp-muted: #6b645f;
+	--cerp-ink: #0c0a09;
+	--cerp-text: #1c1917;
+	--cerp-soft: #fafaf9;
+	--cerp-accent: #d73b00;
+	--cerp-accent-hover: #9c2a00;
+	--cerp-accent-text: #b23100;
+	--cerp-accent-soft: #fff6f0;
+	--cerp-ok: #166534;
+	--cerp-ok-soft: #f0fdf4;
+	--cerp-warn: #854d0e;
+	--cerp-warn-soft: #fefce8;
+	--cerp-error: #be123c;
+	--cerp-error-soft: #fff1f2;
+	--cerp-radius: 4px;
+	color: var(--cerp-text);
+	font-family: "Nimbus Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 14px;
+	line-height: 1.5;
+	max-width: 1180px;
+}
+.cerp :is(h1, h2, h3, p, a, label, input, select, textarea, button, .button, table, th, td, dt, dd) { font-family: inherit; }
+.cerp p { font-size: inherit; }
+.cerp :is(h1, h2) { color: var(--cerp-ink); font-weight: 600; letter-spacing: -.02em; }
+
+/* Marco de la página: marca, estado de la conexión y secciones. */
+.cerp-header { display: flex; align-items: center; gap: 16px 24px; margin-top: 16px; padding-left: 24px; background: #fff; border: 1px solid var(--cerp-line); border-radius: var(--cerp-radius) var(--cerp-radius) 0 0; overflow: hidden; }
+.cerp-brand { display: flex; align-items: center; gap: 16px; margin-right: auto; padding: 22px 0; min-width: 0; }
+.cerp-brand h1 { margin: 0; padding: 0; font-size: 26px; font-weight: 500; line-height: 1.15; letter-spacing: -.035em; }
+.cerp-brand p { margin: 4px 0 0; color: var(--cerp-muted); }
+.cerp-logo { flex: none; width: 40px; height: 40px; }
+.cerp-blocks { flex: none; align-self: stretch; width: 288px; background: url("../images/bloques.svg") right center / auto 100% no-repeat; min-height: 96px; }
+
+.cerp-tabs { display: flex; max-width: 100%; margin: 0 0 24px; background: #fff; border: 1px solid var(--cerp-line); border-top: 0; border-radius: 0 0 var(--cerp-radius) var(--cerp-radius); overflow-x: auto; }
+.cerp-tab { padding: 13px 24px; white-space: nowrap; color: var(--cerp-muted); font-weight: 500; text-decoration: none; border-right: 1px solid var(--cerp-line); box-shadow: inset 0 0 0 var(--cerp-accent); transition: color .15s, background-color .15s; }
+.cerp-tab:hover { color: var(--cerp-ink); background: var(--cerp-soft); }
+.cerp-tab:focus { color: var(--cerp-ink); outline: 2px solid var(--cerp-accent); outline-offset: -2px; box-shadow: none; }
+.cerp-tab.is-active { color: var(--cerp-ink); background: var(--cerp-accent-soft); box-shadow: inset 0 -2px 0 var(--cerp-accent); }
+
+/* Etiquetas de estado: un punto y el texto, sin píldora. */
+.cerp-pill, .cerp-badge { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; border-radius: var(--cerp-radius); font-weight: 500; }
+.cerp-pill { padding: 7px 12px; font-size: 13px; border: 1px solid var(--cerp-line); background: #fff; }
+.cerp-badge { padding: 3px 8px; font-size: 12px; line-height: 1.4; background: var(--cerp-soft); color: var(--cerp-muted); }
+.cerp-pill::before, .cerp-badge::before { content: ""; flex: none; width: 7px; height: 7px; background: currentColor; }
+.cerp-pill--ok::before { color: #16a34a; }
+.cerp-pill--error { color: var(--cerp-error); border-color: #fda4af; }
+.cerp-pill--off { color: var(--cerp-muted); }
+.cerp-badge--ok { background: var(--cerp-ok-soft); color: var(--cerp-ok); }
+.cerp-badge--error { background: var(--cerp-error-soft); color: var(--cerp-error); }
+.cerp-badge--wait { background: var(--cerp-warn-soft); color: var(--cerp-warn); }
+.cerp-badge--warn { background: #ffe9db; color: var(--cerp-accent-hover); }
+
+/* Bloques de contenido. */
+.cerp-card { background: #fff; border: 1px solid var(--cerp-line); border-radius: var(--cerp-radius); padding: 24px; margin-bottom: 20px; }
+.cerp-card h2 { margin: 0 0 14px; font-size: 17px; line-height: 1.3; }
+.cerp-card-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.cerp-card-head h2, .cerp-card-head form { margin: 0; }
+.cerp-muted { color: var(--cerp-muted); margin: 0 0 14px; }
+
+/* Ajustes: el tema a la izquierda y sus controles a la derecha, en un solo marco. */
+.cerp-settings { background: #fff; border: 1px solid var(--cerp-line); border-radius: var(--cerp-radius); }
+.cerp-settings .cerp-card { display: grid; grid-template-columns: 260px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 40px; margin: 0; padding: 28px 24px; border: 0; border-radius: 0; background: none; }
+.cerp-settings .cerp-card + .cerp-card { border-top: 1px solid var(--cerp-line); }
+.cerp-settings .cerp-card > h2 { margin-bottom: 8px; }
+.cerp-settings .cerp-card > :not(h2):not(.cerp-muted) { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+.cerp-settings .cerp-card > .cerp-muted { grid-column: 1; margin: 0; }
+.cerp-save { position: sticky; bottom: 0; z-index: 2; display: flex; justify-content: flex-end; margin: 0; padding: 14px 24px; background: #fff; border-top: 1px solid var(--cerp-line); border-radius: 0 0 var(--cerp-radius) var(--cerp-radius); }
+
+.cerp-notice.notice { margin: 0 0 20px; border-radius: var(--cerp-radius); }
+.cerp-facts + .cerp-notice.notice { margin-top: 16px; }
+.cerp-card .cerp-notice.notice:has(+ .cerp-facts) { margin-bottom: 16px; }
+.cerp-card .cerp-notice.notice { margin-bottom: 0; }
+.cerp-card .cerp-notice.notice + .cerp-notice.notice { margin-top: 12px; }
+
+.cerp-field { margin-bottom: 20px; }
+.cerp-field:last-child { margin-bottom: 0; }
+.cerp-field label { display: block; color: var(--cerp-text); font-weight: 500; margin-bottom: 6px; }
+.cerp-field input.regular-text, .cerp-field select { width: 100%; max-width: 520px; }
+.cerp-field .description { margin: 6px 0 0; color: var(--cerp-muted); font-size: 13px; }
+.cerp-actions { margin: 4px 0 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+/* Controles de WordPress, solo dentro de estas pantallas. */
+.cerp :is(input[type="text"], input[type="url"], input[type="password"], select) { min-height: 40px; border: 1px solid var(--cerp-field); border-radius: var(--cerp-radius); color: var(--cerp-ink); font-size: 14px; box-shadow: none; transition: border-color .15s, box-shadow .15s; }
+.cerp :is(input[type="text"], input[type="url"], input[type="password"], select):hover { border-color: #161412; }
+.cerp :is(input, select, textarea):focus { border-color: var(--cerp-accent); box-shadow: 0 0 0 3px rgba(215, 59, 0, .2); outline: 0; }
+.cerp input[readonly] { background: #f5f5f4; }
+.cerp :is(input[type="radio"], input[type="checkbox"]) { flex: none; border-color: var(--cerp-field); }
+.cerp input[type="radio"]:checked { border-color: var(--cerp-accent); background: #fff; }
+.cerp input[type="radio"]:checked::before { background: var(--cerp-accent); }
+.cerp input[type="checkbox"]:checked { background: var(--cerp-accent); border-color: var(--cerp-accent); }
+.cerp input[type="checkbox"]:checked::before {
+	content: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2020%27%3E%3Cpath%20d%3D%27M14.83%204.89l1.34.94-5.81%208.38H9.02L5.78%209.67l1.34-1.25%202.57%202.4z%27%20fill%3D%27%23ffffff%27%2F%3E%3C%2Fsvg%3E");
+}
+.cerp .button { min-height: 40px; padding: 0 18px; border: 1px solid var(--cerp-field); border-radius: var(--cerp-radius); background: #fff; color: var(--cerp-ink); font-size: 14px; font-weight: 500; line-height: 38px; box-shadow: none; transition: background-color .15s, border-color .15s; }
+.cerp .button:hover { border-color: #161412; background: var(--cerp-soft); color: var(--cerp-ink); }
+.cerp .button.button-primary { border-color: var(--cerp-accent); background: var(--cerp-accent); color: #fff; }
+.cerp .button.button-primary:hover { border-color: var(--cerp-accent-hover); background: var(--cerp-accent-hover); color: #fff; }
+.cerp .button:focus { border-color: var(--cerp-accent); box-shadow: 0 0 0 3px rgba(215, 59, 0, .25); outline: 0; }
+.cerp .button.button-small { min-height: 30px; padding: 0 12px; font-size: 13px; line-height: 28px; }
+.cerp .button.button-primary:disabled { background: #f5f5f4 !important; border-color: var(--cerp-line) !important; color: #78716c !important; }
+.cerp .cerp-btn-icon { display: inline-flex; align-items: center; gap: 8px; }
+.cerp .cerp-btn-icon .dashicons { width: 16px; height: 16px; margin: 0; font-size: 16px; line-height: 1; }
+.cerp .cerp-btn-icon .dashicons, .cerp .cerp-btn-icon .dashicons::before { color: inherit !important; }
+.cerp :is(.cerp-card, .cerp-settings, .cerp-bar-head, .cerp-bar-note, .cerp-table) a:not(.button) { color: var(--cerp-accent-text); text-underline-offset: 3px; }
+.cerp .button-link { color: var(--cerp-accent-text); font-size: inherit; text-underline-offset: 3px; }
+.cerp .cerp-link-danger.button-link { color: var(--cerp-error); }
+.cerp-busy { opacity: .6; cursor: progress !important; }
+
+/* Opciones: una lista de filas pegadas. */
+.cerp-options, .cerp-checks { border: 1px solid var(--cerp-line); border-radius: var(--cerp-radius); overflow: hidden; }
+.cerp-option, .cerp-check { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; cursor: pointer; transition: background-color .15s; }
+:is(.cerp-card, .cerp-card > div) > .cerp-check { border: 1px solid var(--cerp-line); border-radius: var(--cerp-radius); }
+:is(.cerp-option + .cerp-option, .cerp-check + .cerp-check) { border-top: 1px solid var(--cerp-line); }
+:is(.cerp-option, .cerp-check):hover { background: var(--cerp-soft); }
+:is(.cerp-option, .cerp-check):has(input:checked) { background: var(--cerp-accent-soft); box-shadow: inset 3px 0 0 var(--cerp-accent); }
+:is(.cerp-option, .cerp-check) input { margin-top: 2px; }
+:is(.cerp-option, .cerp-check) strong { display: block; color: var(--cerp-ink); font-weight: 500; }
+:is(.cerp-option, .cerp-check) small { display: block; margin-top: 2px; color: var(--cerp-muted); font-size: 13px; }
+
+/* Datos en celdas con líneas, como los marcos del sitio. */
+.cerp-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; margin: 0; overflow: hidden; background: #fff; border: 1px solid var(--cerp-line); border-radius: var(--cerp-radius); }
+.cerp-facts div { padding: 12px 16px; box-shadow: 0 0 0 1px var(--cerp-line); }
+.cerp-facts dt { color: var(--cerp-muted); font-size: 13px; }
+.cerp-facts dd { margin: 2px 0 0; color: var(--cerp-ink); font-weight: 500; overflow-wrap: anywhere; }
+.cerp-facts .cerp-wide { grid-column: 1 / -1; }
+.cerp-code { font-size: 13px; font-variant-numeric: tabular-nums; letter-spacing: .02em; word-break: break-all; }
+
+.cerp-empty { padding: 48px 16px; text-align: center; color: var(--cerp-muted); }
+.cerp-empty img { width: 144px; height: 48px; }
+
+/* Tablas. */
+.cerp table.widefat { border: 1px solid var(--cerp-line); border-radius: var(--cerp-radius); border-collapse: separate; border-spacing: 0; box-shadow: none; overflow: hidden; }
+.cerp table.widefat :is(th, td) { padding: 12px 16px; vertical-align: middle; border: 0; color: var(--cerp-text); font-size: 14px; }
+.cerp table.widefat thead th { background: var(--cerp-soft); color: var(--cerp-muted); font-size: 13px; font-weight: 500; }
+.cerp table.widefat :is(tbody, tfoot) td { border-top: 1px solid var(--cerp-line); }
+.cerp table.widefat.striped > tbody > tr { background: #fff; }
+.cerp table.widefat.cerp-latest tbody tr:hover { background: var(--cerp-soft); }
+.cerp-table strong { color: var(--cerp-ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.cerp-table small { color: var(--cerp-muted); font-size: 13px; }
+.cerp-latest td:is(:first-child, :nth-child(2)), .cerp-batch td:first-child { white-space: nowrap; }
+.cerp-grid select { width: 100%; max-width: 420px; }
+.cerp-num { text-align: right !important; font-variant-numeric: tabular-nums; }
+.cerp-scroll { max-height: 50vh; overflow: auto; margin: 16px 0; }
+.cerp-scroll--page { max-height: none; margin: 0; }
+.cerp-batch small { display: block; margin-top: 3px; }
+.cerp table.widefat .cerp-total td { color: var(--cerp-ink); font-size: 15px; font-weight: 600; }
+.cerp-pages { margin: 16px 0 0; }
+.cerp-pages .page-numbers { display: inline-block; min-width: 20px; padding: 5px 8px; border: 1px solid transparent; border-radius: var(--cerp-radius); text-align: center; text-decoration: none; }
+.cerp-pages .page-numbers.current { border-color: var(--cerp-accent); color: var(--cerp-accent-text); font-weight: 500; }
+
+@media (max-width: 1100px) { .cerp-blocks { width: 192px; background-position: left center; } }
+@media (max-width: 960px) {
+	.cerp-settings .cerp-card { display: block; }
+	.cerp-settings .cerp-card > .cerp-muted { margin-bottom: 14px; }
+}
+@media (max-width: 782px) {
+	.cerp-header { flex-wrap: wrap; padding: 0 16px; }
+	.cerp-brand { padding: 18px 0 0; }
+	.cerp-brand h1 { font-size: 22px; }
+	.cerp-pill { margin-bottom: 18px; }
+	.cerp-blocks { display: none; }
+	.cerp-tab { padding: 13px 16px; }
+	.cerp-card, .cerp-settings .cerp-card { padding: 20px 16px; }
+	.cerp :is(select, input[type="text"], input[type="url"], input[type="password"]) { width: 100%; max-width: 100%; box-sizing: border-box; font-size: 16px; }
+	.cerp table.cerp-grid { table-layout: fixed; width: 100%; }
+	.cerp table.cerp-grid :is(th, td) { padding: 10px; }
+	.cerp-grid select { text-overflow: ellipsis; }
+	.cerp table.cerp-latest { min-width: 720px; }
+}
+@media (prefers-reduced-motion: reduce) { .cerp * { transition: none !important; } }

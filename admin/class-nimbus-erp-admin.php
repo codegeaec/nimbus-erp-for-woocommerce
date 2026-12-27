@@ -7,11 +7,11 @@ if (!defined('ABSPATH')) {
 final class Nimbus_ERP_Admin {
 	const PAGE = 'nimbus-erp-for-woocommerce';
 	const TABS = array(
-		'conexion' => array('label' => 'Conexión', 'icon' => 'admin-links'),
-		'pedidos' => array('label' => 'Pedidos', 'icon' => 'cart'),
-		'stock' => array('label' => 'Stock', 'icon' => 'archive'),
-		'newsletter' => array('label' => 'Newsletter', 'icon' => 'email-alt'),
-		'registro' => array('label' => 'Registro', 'icon' => 'list-view'),
+		'conexion' => 'Conexión',
+		'pedidos' => 'Pedidos',
+		'stock' => 'Stock',
+		'newsletter' => 'Newsletter',
+		'registro' => 'Registro',
 	);
 
 	public static function init() {
@@ -30,7 +30,8 @@ final class Nimbus_ERP_Admin {
 		if (strpos((string) $hook, self::PAGE) === false) {
 			return;
 		}
-		wp_enqueue_style('nimbus-erp-for-woocommerce-admin', plugins_url('admin/css/admin.css', NIMBUS_ERP_FILE), array(), NIMBUS_ERP_VERSION);
+		wp_enqueue_style('nimbus-erp-base', plugins_url('admin/css/nimbus.css', NIMBUS_ERP_FILE), array(), NIMBUS_ERP_VERSION);
+		wp_enqueue_style('nimbus-erp-for-woocommerce-admin', plugins_url('admin/css/admin.css', NIMBUS_ERP_FILE), array('nimbus-erp-base'), NIMBUS_ERP_VERSION);
 	}
 
 	public static function url($tab, array $extra = array()) {
@@ -110,49 +111,51 @@ final class Nimbus_ERP_Admin {
 		}
 		echo '<div class="wrap cerp">';
 		self::header();
+		echo '<nav class="cerp-tabs" aria-label="Secciones">';
+		foreach (self::TABS as $key => $label) {
+			printf(
+				'<a href="%s" class="cerp-tab%s"%s>%s</a>',
+				esc_url(self::url($key)),
+				$key === $tab ? ' is-active' : '',
+				$key === $tab ? ' aria-current="page"' : '',
+				esc_html($label)
+			);
+		}
+		echo '</nav>';
 		echo '<hr class="wp-header-end">';
 		if (isset($_GET['saved'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			echo '<div class="notice notice-success is-dismissible inline"><p>Cambios guardados.</p></div>';
 		}
-		echo '<nav class="cerp-tabs" aria-label="Secciones">';
-		foreach (self::TABS as $key => $t) {
-			printf(
-				'<a href="%s" class="cerp-tab%s"><span class="dashicons dashicons-%s" aria-hidden="true"></span>%s</a>',
-				esc_url(self::url($key)),
-				$key === $tab ? ' is-active' : '',
-				esc_attr($t['icon']),
-				esc_html($t['label'])
-			);
-		}
-		echo '</nav><div class="cerp-layout"><div class="cerp-main">';
+		echo '<div class="cerp-main">';
 		require NIMBUS_ERP_DIR . "admin/views/{$tab}.php";
-		echo '</div><aside class="cerp-aside">';
+		echo '</div>';
 		require NIMBUS_ERP_DIR . 'admin/views/help.php';
-		echo '</aside></div></div>';
+		echo '</div>';
 	}
 
 	/** Título y estado de la conexión, visible en todas las pestañas. */
 	private static function header() {
 		$info = Nimbus_ERP_Settings::erp_info();
 		if (Nimbus_ERP_Settings::is_connected()) {
-			$pill = array('ok', 'yes-alt', 'Conectado' . (!empty($info['company']) ? ' con ' . $info['company'] : ''));
+			$pill = array('ok', 'Conectado' . (!empty($info['company']) ? ' con ' . $info['company'] : ''));
 		} elseif (!Nimbus_ERP_Settings::is_configured()) {
-			$pill = array('off', 'marker', 'Sin configurar');
+			$pill = array('off', 'Sin configurar');
 		} elseif (!empty($info['checked_at'])) {
-			$pill = array('error', 'warning', 'Sin conexión');
+			$pill = array('error', 'Sin conexión');
 		} else {
-			$pill = array('off', 'marker', 'Conexión sin probar');
+			$pill = array('off', 'Conexión sin probar');
 		}
 		?>
 		<div class="cerp-header">
 			<div class="cerp-brand">
-				<img class="cerp-logo" src="<?php echo esc_url(plugins_url('admin/images/nimbus-mark.svg', NIMBUS_ERP_FILE)); ?>" alt="Nimbus ERP" width="40" height="40">
+				<img class="cerp-logo" src="<?php echo esc_url(plugins_url('admin/images/nimbus-mark.svg', NIMBUS_ERP_FILE)); ?>" alt="" width="40" height="40">
 				<div>
 					<h1>Nimbus ERP</h1>
 					<p>Pedidos y stock de tu tienda, al día en el ERP · <a href="https://codegea.com" target="_blank" rel="noopener">por Codegea</a></p>
 				</div>
 			</div>
-			<span class="cerp-pill cerp-pill--<?php echo esc_attr($pill[0]); ?>"><span class="dashicons dashicons-<?php echo esc_attr($pill[1]); ?>" aria-hidden="true"></span><?php echo esc_html($pill[2]); ?></span>
+			<span class="cerp-pill cerp-pill--<?php echo esc_attr($pill[0]); ?>"><?php echo esc_html($pill[1]); ?></span>
+			<span class="cerp-blocks" aria-hidden="true"></span>
 		</div>
 		<?php
 	}

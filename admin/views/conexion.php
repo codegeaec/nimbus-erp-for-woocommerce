@@ -24,7 +24,7 @@ $tested = !empty($info['checked_at']);
 		</div>
 		<?php if ($connected) : ?>
 			<div class="notice notice-success inline cerp-notice">
-				<p><strong>Conectado<?php echo !empty($info['company']) ? ' con ' . esc_html($info['company']) : ''; ?>.</strong>
+				<p><strong>Conectado<?php echo !empty($info['company']) ? ' con ' . esc_html(rtrim($info['company'], '.')) : ''; ?>.</strong>
 					Los pedidos y el stock ya llegan al ERP.</p>
 			</div>
 			<dl class="cerp-facts">

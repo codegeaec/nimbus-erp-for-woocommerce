@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) {
 }
 // Vista incluida desde Nimbus_ERP_Admin::render(): sus variables son locales de ese método, no globales.
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-/** Ayuda breve de la pestaña actual (columna lateral). */
+/** Ayuda breve de la pestaña actual (al pie). */
 $help = array(
 	'conexion' => array(
 		'title' => '¿Cómo funciona?',
@@ -48,11 +48,11 @@ $help = array(
 );
 $current = $help[$tab] ?? $help['conexion'];
 ?>
-<div class="cerp-card cerp-help">
-	<h3><span class="dashicons dashicons-info-outline" aria-hidden="true"></span> <?php echo esc_html($current['title']); ?></h3>
+<aside class="cerp-card cerp-help">
+	<h2><?php echo esc_html($current['title']); ?></h2>
 	<ul>
 		<?php foreach ($current['items'] as $item) : ?>
 			<li><?php echo esc_html($item); ?></li>
 		<?php endforeach; ?>
 	</ul>
-</div>
+</aside>

@@ -20,15 +20,12 @@ foreach ($warehouses as $w) {
 	</div>
 <?php endif; ?>
 
+<div class="cerp-settings">
 <?php Nimbus_ERP_Admin::form_open('stock'); ?>
 <section class="cerp-card">
-	<div class="cerp-card-head">
-		<h2>Bodega de la tienda</h2>
-		<?php if (Nimbus_ERP_Settings::is_configured()) : ?>
-			<button type="submit" name="refresh" value="1" class="button cerp-btn-icon"><span class="dashicons dashicons-update" aria-hidden="true"></span>Actualizar lista</button>
-		<?php endif; ?>
-	</div>
+	<h2>Bodega de la tienda</h2>
 	<p class="cerp-muted">Los pedidos de la tienda descuentan el stock de esta bodega del ERP.</p>
+	<div>
 	<?php if ($warehouses) : ?>
 		<div class="cerp-options">
 			<label class="cerp-option">
@@ -50,6 +47,10 @@ foreach ($warehouses as $w) {
 	<?php elseif (Nimbus_ERP_Settings::is_connected()) : ?>
 		<div class="notice notice-info inline cerp-notice"><p>El ERP todavía no tiene bodegas. Créalas en el ERP (Inventario → Bodegas) y actualiza la lista.</p></div>
 	<?php endif; ?>
+	<?php if (Nimbus_ERP_Settings::is_configured()) : ?>
+		<p class="cerp-actions cerp-refresh"><button type="submit" name="refresh" value="1" class="button cerp-btn-icon"><span class="dashicons dashicons-update" aria-hidden="true"></span>Actualizar lista</button></p>
+	<?php endif; ?>
+	</div>
 </section>
 
 <section class="cerp-card">
@@ -60,5 +61,6 @@ foreach ($warehouses as $w) {
 			<small>Útil mientras el inventario se siga llevando en la tienda. Se pasa cuánto cambió (+3, −2), no el valor: una venta del ERP que la tienda todavía no recibió no se pisa. Los descuentos por pedidos no se pasan: el ERP ya los descuenta al recibir el pedido.</small></span>
 	</label>
 </section>
-<p class="cerp-actions"><button type="submit" class="button button-primary">Guardar</button></p>
+<p class="cerp-save"><button type="submit" class="button button-primary">Guardar</button></p>
 </form>
+</div>
